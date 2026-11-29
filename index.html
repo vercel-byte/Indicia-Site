@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Indicia — Roblox executor</title>
+<meta name="description" content="Indicia is a fast, private Roblox executor with a clean custom interface, 96/100 sUNC coverage and built-in stealth.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121212;--panel:#141414;--field:#1b1b1b;--line:#232323;--line2:#303030;--text:#d4d4d4;--muted:#8a8a8a;--dim:#8a8a8a;--bright:#f4f4f4;--accent:#dedede;--ease-out:cubic-bezier(.22,1,.36,1);--ease-soft:cubic-bezier(.4,0,.2,1)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:'JetBrains Mono',Consolas,monospace;font-size:13px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input{font-family:inherit}
+button{cursor:pointer}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);background:rgba(18,18,18,.88);backdrop-filter:blur(12px)}
+.nav{height:60px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;color:var(--bright);font-weight:700;font-size:15px;letter-spacing:.02em}
+.brand-mark{width:28px;height:28px;border-radius:8px;background:#1d1d1d;display:flex;align-items:center;justify-content:center;color:var(--accent)}
+.brand-mark svg{width:17px;height:17px}
+.links{display:flex;align-items:center;gap:18px}
+.links a{color:var(--muted);transition:color .18s}
+.links a:hover{color:var(--bright)}
+.btn{height:36px;padding:0 16px;border:0;border-radius:8px;background:#1f1f1f;color:#cfcfcf;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:color .18s,background .18s,transform .12s}
+.btn:hover{color:#fff;background:#2a2a2a}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--accent);color:#121212;font-weight:600}
+.btn.pri:hover{background:#f4f4f4;color:#000}
+.hero{padding:88px 0 70px;border-bottom:1px solid var(--line)}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:5px 10px;border:1px solid var(--line2);border-radius:999px;color:var(--muted);font-size:11px;margin-bottom:22px}
+.tag i{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+h1{font-size:44px;line-height:1.12;margin:0 0 16px;color:var(--bright);letter-spacing:-.02em}
+h1 span{color:var(--muted)}
+.lead{max-width:600px;color:var(--muted);font-size:14px;line-height:1.75;margin:0 0 28px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.meta{margin-top:30px;display:flex;gap:26px;flex-wrap:wrap;color:var(--dim);font-size:11.5px}
+.meta b{color:var(--bright);font-weight:600}
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+h2{font-size:24px;margin:0 0 8px;color:var(--bright);letter-spacing:-.01em}
+.sec-sub{margin:0 0 30px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{padding:22px;border:1px solid var(--line);border-radius:11px;background:var(--panel)}
+.card h3{margin:0 0 8px;color:var(--bright);font-size:13px;font-weight:600}
+.card p{margin:0;color:var(--dim);font-size:12px;line-height:1.7}
+.card .n{color:var(--muted);font-size:11px;margin-bottom:14px}
+.downloads{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dl{padding:22px;border:1px solid var(--line);border-radius:11px;background:var(--panel);display:flex;flex-direction:column;gap:14px}
+.dl-top{display:flex;justify-content:space-between;align-items:flex-start}
+.dl-name{color:var(--bright);font-weight:600}
+.dl-size{color:var(--dim);font-size:11px}
+.dl-desc{color:var(--dim);font-size:12px;line-height:1.6;flex:1}
+.dl .btn{width:100%}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.step{padding:20px;border:1px solid var(--line);border-radius:11px;background:var(--panel)}
+.step .num{width:24px;height:24px;border:1px solid var(--line2);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--dim);margin-bottom:14px}
+.step h3{margin:0 0 7px;color:var(--bright);font-size:12.5px}
+.step p{margin:0;color:var(--dim);font-size:12px;line-height:1.7}
+.owner{padding:22px;border:1px solid var(--line);border-radius:11px;background:var(--panel);max-width:520px;margin:0 auto}
+.owner h3{margin:0 0 6px;color:var(--bright)}
+.owner p{margin:0 0 16px;color:var(--dim)}
+label{display:block;margin:12px 0 6px;color:var(--dim)}
+input{width:100%;height:36px;padding:0 11px;border:1px solid var(--line2);border-radius:7px;background:var(--field);color:#e0e0e0;outline:0}
+input:focus{border-color:#4a4a4a}
+.msg{min-height:18px;margin-top:12px;color:#e5837f;opacity:0;transform:translateY(4px);transition:opacity .25s,transform .25s}
+.msg.show{opacity:1;transform:none}
+.msg.ok{color:var(--accent)}
+.hidden{display:none!important}
+#admin{margin-top:26px;border-top:1px solid var(--line);padding-top:22px}
+.row{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+.row>div{flex:1;min-width:130px}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th,td{text-align:left;padding:8px 6px;border-top:1px solid #1d1d1d;font-size:11px}
+th{color:var(--dim);font-weight:500}
+td.key{color:var(--bright)}
+.pill{padding:2px 6px;border:1px solid #333;border-radius:5px;color:var(--dim)}
+.pill.on{color:var(--accent);border-color:#3d3d3d}
+footer{padding:36px 0 60px;color:var(--dim);font-size:11px;text-align:center}
+@media(max-width:760px){h1{font-size:32px}.grid,.steps,.downloads{grid-template-columns:1fr}.links a:not(.btn){display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="brand"><span class="brand-mark"><span data-icon="roblox"></span></span> Indicia</div>
+  <div class="links"><a href="#features">Features</a><a href="#download">Download</a><a href="#keys">Keys</a><button class="btn" id="owner-open">Owner access</button></div>
+</div></header>
+
+<div class="wrap hero">
+  <div class="tag"><i></i> Built for Roblox · Windows x64</div>
+  <h1>Execute freely.<br><span>Stay invisible.</span></h1>
+  <p class="lead">Indicia is a private Roblox executor with a hand-built interface, 96/100 sUNC coverage, telemetry suppression and the tools you actually use — anti-AFK, multiple clients and instant key access.</p>
+  <div class="cta"><a class="btn pri" href="#download">Download Indicia <span>↓</span></a><a class="btn" href="#features">See features</a></div>
+  <div class="meta"><div><b>96/100</b> sUNC</div><div><b>0</b> telemetry leaks</div><div><b>Multi</b> client ready</div><div><b>Custom</b> UI</div></div>
+</div>
+
+<section id="features"><div class="wrap">
+  <h2>Everything in one place</h2><p class="sec-sub">No clutter, no bloat. Just what you need.</p>
+  <div class="grid">
+    <div class="card"><div class="n">01</div><h3>Execution</h3><p>Full sUNC coverage — gethiddenproperty, sethiddenproperty, replicatesignal, fireproximityprompt and more. Scripts run on the game thread.</p></div>
+    <div class="card"><div class="n">02</div><h3>Privacy</h3><p>HTTP-level telemetry suppression filters detection payloads before they leave your machine. Obfuscated strings and hidden module loading.</p></div>
+    <div class="card"><div class="n">03</div><h3>Anti-AFK</h3><p>Randomized human-like input keeps sessions alive without a fixed pattern. Only fires when a Roblox window is in front.</p></div>
+    <div class="card"><div class="n">04</div><h3>Multi-instance</h3><p>Open as many clients as you want. Launch each from its own path so Roblox's per-path lock can't hand them off to one window.</p></div>
+    <div class="card"><div class="n">05</div><h3>Safety controls</h3><p>Memory guard limits runaway clients. Purchase prompts can be suppressed. Silent errors keep the screen clean.</p></div>
+    <div class="card"><div class="n">06</div><h3>Your theme</h3><p>Every toggle, button, dropdown and font in the app is custom-built. Dark by default, fully configurable.</p></div>
+  </div>
+</div></section>
+
+<section id="download"><div class="wrap">
+  <h2>Download</h2><p class="sec-sub">Two files. Place both in your Roblox version folder, then launch the client.</p>
+  <div class="downloads">
+    <div class="dl"><div class="dl-top"><div><div class="dl-name">RobloxPlayerBeta.dll</div><div class="dl-size">28.2 MB · emulator</div></div></div><div class="dl-desc">The emulator side. Handles hooks, stealth, HTTP telemetry filtering, seed rotation and client features.</div><a class="btn pri" href="https://rttvhtcpsvgjxqipgtvy.supabase.co/storage/v1/object/public/downloads/RobloxPlayerBeta.dll" download>RobloxPlayerBeta.dll ↓</a></div>
+    <div class="dl"><div class="dl-top"><div><div class="dl-name">module.dll</div><div class="dl-size">5.5 MB · in-game module</div></div></div><div class="dl-desc">The mapped module. Implements the executor environment, sUNC patches, UI and Lua-side purchase hook.</div><a class="btn pri" href="https://rttvhtcpsvgjxqipgtvy.supabase.co/storage/v1/object/public/downloads/module.dll" download>module.dll ↓</a></div>
+  </div>
+</div></section>
+
+<section id="keys"><div class="wrap">
+  <h2>Access keys</h2><p class="sec-sub">Indicia is key-gated. A key binds to the first machine that activates it.</p>
+  <div class="steps">
+    <div class="step"><div class="num">1</div><h3>Get a key</h3><p>Ask an owner, or sign in below if you are one.</p></div>
+    <div class="step"><div class="num">2</div><h3>Install</h3><p>Copy both DLLs into your Roblox version folder. Close Roblox first.</p></div>
+    <div class="step"><div class="num">3</div><h3>Activate</h3><p>Open the client, enter your key once. It is remembered for 7 days.</p></div>
+  </div>
+  <div class="owner" id="owner-panel" style="margin-top:22px">
+    <h3 id="owner-title">Owner sign in</h3><p id="owner-sub">Only the two owner accounts can manage keys.</p>
+    <form id="signin-form"><label>Email</label><input id="email" type="email" autocomplete="username"><label>Password</label><input id="password" type="password" autocomplete="current-password"><div style="margin-top:16px"><button class="btn pri" type="submit">Sign in</button> <button class="btn" type="button" id="signout" style="display:none">Sign out</button></div></form>
+    <div class="msg" id="auth-msg"></div>
+    <div id="admin" class="hidden">
+      <div class="row"><div><label>How many keys</label><input id="count" type="number" value="1" min="1" max="200"></div><div><label>Days</label><input id="days" type="number" value="30" min="1"></div><div><label>Note</label><input id="note" placeholder="optional"></div><button class="btn pri" id="generate">Generate</button></div>
+      <div class="msg" id="gen-msg"></div>
+      <div style="margin-top:22px;border-top:1px solid var(--line);padding-top:20px"><h3 style="margin:0 0 6px;color:var(--bright)">Compensation</h3><p style="margin:0;color:var(--dim)">Add hours to every key after downtime.</p>
+        <div class="row"><div><label>Hours to add</label><input id="hours" type="number" value="24" min="1"></div><button class="btn" id="compensate">Apply to all</button></div><div class="msg" id="comp-msg"></div>
+      </div>
+      <div style="margin-top:22px;border-top:1px solid var(--line);padding-top:20px"><div class="row"><h3 style="margin:0;flex:1;color:var(--bright)">All keys</h3><button class="btn" id="refresh">Refresh</button></div><table><thead><tr><th>Key</th><th>HWID</th><th>Expires</th><th>Note</th><th></th></tr></thead><tbody id="rows"></tbody></table><div class="msg" id="list-msg"></div></div>
+    </div>
+  </div>
+</div></section>
+
+<footer>Indicia · built for the community · use at your own risk</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const URL_SB='https://rttvhtcpsvgjxqipgtvy.supabase.co';
+const ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ0dHZodGNwc3ZnanhxaXBndHZ5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5NzE2OTAsImV4cCI6MjExMTU0NzY5MH0.mKQhtKIALVnbkZA0LSmAyU8k5Js2fwTNex97tjNSkpY';
+const OWNERS=['walssyyalt@gmail.com','replitcore713@gmail.com'];
+const $=id=>document.getElementById(id);
+const client=window.supabase.createClient(URL_SB,ANON);
+const ROBLOX_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5.6 3.8h12.8a2 2 0 0 1 2 2v12.4a2 2 0 0 1-2 2H5.6a2 2 0 0 1-2-2V5.8a2 2 0 0 1 2-2zM9 8.2h6v6H9z" fill="currentColor" fill-rule="evenodd" stroke="none"/></svg>';
+document.querySelectorAll('[data-icon="roblox"]').forEach(e=>e.innerHTML=ROBLOX_ICON);
+function say(id,text,ok){const el=$(id);el.classList.remove('show');setTimeout(()=>{el.textContent=text||'';el.classList.toggle('ok',!!ok);el.classList.add('show')},70)}
+$('owner-open').onclick=()=>{$('owner-panel').scrollIntoView({behavior:'smooth',block:'center'});$('email').focus()};
+$('signin-form').onsubmit=async e=>{e.preventDefault();const {data,error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)return say('auth-msg',error.message);if(!OWNERS.includes(data.user.email.toLowerCase())){await client.auth.signOut();return say('auth-msg','This account is not an owner.')}admin(data.user.email)};
+$('signout').onclick=async()=>{await client.auth.signOut();$('admin').classList.add('hidden');$('signin-form').classList.remove('hidden');$('signout').style.display='none';$('owner-title').textContent='Owner sign in';$('owner-sub').textContent='Only the two owner accounts can manage keys.'};
+function admin(email){$('admin').classList.remove('hidden');$('signin-form').classList.add('hidden');$('signout').style.display='inline-flex';$('owner-title').textContent='Keys';$('owner-sub').textContent='Signed in as '+email;load()}
+function randomKey(){const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let r='';for(let i=0;i<16;i++){if(i&&i%4===0)r+='-';r+=c[Math.floor(Math.random()*c.length)]}return r}
+$('generate').onclick=async()=>{const count=Math.max(1,Math.min(200,parseInt($('count').value,10)||1)),days=Math.max(1,parseInt($('days').value,10)||30),note=$('note').value.trim()||null;const rows=[];for(let i=0;i<count;i++)rows.push({key:randomKey(),expires_at:new Date(Date.now()+days*86400000).toISOString(),note});const {error}=await client.from('keys').insert(rows);if(error)return say('gen-msg',error.message);say('gen-msg',count+' key(s) generated.',true);$('gen-msg').textContent+='\n'+rows.map(r=>r.key).join('\n');load()};
+$('compensate').onclick=async()=>{const hours=Math.max(1,parseInt($('hours').value,10)||24);const {data,error}=await client.from('keys').select('key,expires_at');if(error)return say('comp-msg',error.message);let n=0;for(const k of data){const base=Math.max(new Date(k.expires_at).getTime(),Date.now());const {error:e}=await client.from('keys').update({expires_at:new Date(base+hours*3600000).toISOString()}).eq('key',k.key);if(!e)n++}say('comp-msg','Added '+hours+'h to '+n+' key(s).',true);load()};
+$('refresh').onclick=load;
+async function load(){const {data,error}=await client.from('keys').select('*').order('created_at',{ascending:false});if(error)return say('list-msg',error.message);const body=$('rows');body.innerHTML='';for(const k of data){const tr=document.createElement('tr');tr.innerHTML='<td class="key"></td><td></td><td></td><td></td><td><button class="btn">Revoke</button></td>';tr.children[0].textContent=k.key;tr.children[1].textContent=k.hwid?k.hwid.slice(0,10)+'…':'—';tr.children[2].textContent=new Date(k.expires_at).toLocaleString();tr.children[3].textContent=k.note||'';const p=document.createElement('span');p.className='pill'+(k.active?' on':'');p.textContent=k.active?'active':'revoked';tr.children[1].appendChild(document.createTextNode(' '));tr.children[1].appendChild(p);tr.querySelector('button').onclick=async()=>{await client.from('keys').update({active:false}).eq('key',k.key);load()};body.appendChild(tr)}}
+client.auth.getSession().then(({data})=>{if(data.session&&OWNERS.includes(data.session.user.email.toLowerCase()))admin(data.session.user.email)});
+</script>
+</body>
+</html>
