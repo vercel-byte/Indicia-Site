@@ -2071,6 +2071,9 @@ html body:not(.mini) #explorer .ex-row.active { background: color-mix(in srgb, #
 html body:not(.mini):not(.no-panel-border) #explorer { box-shadow: inset 0 0 0 1px var(--edge) !important; }
 html body:not(.mini):not(.no-panel-border) #editor-card { border-color: var(--edge) !important; }
 html body:not(.mini):not(.no-panel-border) #statusbar { margin: 6px 6px 6px; }
+html body:not(.mini) #main { border: 1px solid transparent; border-radius: 6px; overflow: hidden; background: var(--bg); }
+html body:not(.mini):not(.no-panel-border) #main { border-color: var(--edge) !important; }
+html body:not(.mini) #editor-card { border-color: transparent !important; }
 .pb-top .pb-tog { flex: 0 0 auto; display: grid; place-items: center; width: 18px; height: 18px; margin: 0 -4px 0 -6px; padding: 0; border: 0; border-radius: 4px; background: none; color: #7a7a7a; cursor: pointer; transition: color .15s var(--ease-soft), background-color .15s var(--ease-soft); }
 .pb-top .pb-tog:hover { color: #e6e6e6; background: rgba(255, 255, 255, .06); }
 .pb-top .pb-tog svg { width: 12px; height: 12px; color: inherit !important; transform: rotate(-90deg); transition: transform .22s var(--ease-out); }
@@ -4439,7 +4442,7 @@ function registerLuau() {
 
   var DEF = {
     dim: 0.45, blur: 0, panelA: 0.6, accent: '#dedede',
-    navLabels: false, showLogo: true, showName: true, logoName: false, appName: 'Indicia', shade: 'dark', accentUse: 'normal', logoColor: '#f4f4f4', tooltips: true, animations: true, statusBar: true,
+    navLabels: false, showLogo: true, showName: true, logoName: true, appName: 'Indicia', shade: 'dark', accentUse: 'normal', logoColor: '#f4f4f4', tooltips: true, animations: true, statusBar: true,
     font: 'jetbrains', fontSize: 12, lineHeight: 18, tabSize: 4, wrap: false, minimap: false, ligatures: true, lineNumbers: true,
     lineHighlight: false, indentGuides: true, bracketColors: false, matchBrackets: false, folding: true, autoClose: true, whitespace: 'none',
     cursorStyle: 'line', cursorBlink: 'smooth', smoothCaret: true,
@@ -4448,7 +4451,7 @@ function registerLuau() {
     startup: 'restore', startupFile: '', consoleOpen: false, consoleH: 180, bgEvery: 0, bgShuffle: false,
     topmost: false, compact: false, opacity: 1, tray: false, rememberWindow: true,
     tabStyle: 'pills', tabWidth: 'fit', tabIcon: true, newTabPos: 'end', confirmClose: true,
-    sidebarSide: 'right', toolbarPos: 'bottom', tbLabels: 'both', tbHide: [], consolePos: 'bottom', consoleW: 360,
+    sidebarSide: 'left', toolbarPos: 'top', tbLabels: 'both', tbHide: [], consolePos: 'bottom', consoleW: 360,
     consoleRedirect: 'off', consoleLevels: 'all',
     execScope: 'auto', clearOnRun: false, confirmAutoexec: false, toastPos: 'bottom', toastTime: 'normal', sounds: false,
     fontWeight: 'regular', ruler: 0, scrollbars: 'thin', useTabs: false, lineHl: 'off', cursorColor: 'default', selColor: 'default',
@@ -8436,6 +8439,13 @@ if (hosted) post({ t: 'consoleConfig', redirect: P.consoleRedirect, levels: P.co
   })();
   var APP_VERSION = window.__appVersion || '1.0.0';
   var CHANGELOG = [
+    { v: '1.0.0', date: 'Dec 2, 2026', groups: [
+      { t: 'Changed', items: [
+        'Explorer opens on the left and the toolbar sits above the editor by default',
+        'The app name is centered in the title bar, with the current-page line beside the active sidebar icon',
+        'Tabs sit inside the editor panel and the runs counter is hidden from the status bar'
+      ] }
+    ] },
     { v: '1.0.0', date: 'Dec 1, 2026', groups: [
       { t: 'Changed', items: [
         'Accounts are now handled on the Indicia website before the app is downloaded'
@@ -9012,9 +9022,9 @@ if (hosted) post({ t: 'consoleConfig', redirect: P.consoleRedirect, levels: P.co
   var R16 = {}; window.R16 = R16;
   (function defaults() {
     var add = {
-      sbWidgetsHide: ['session', 'tabs'], statusPos: 'bottom', tabPos: 'top', iconPack: 'outline', iconStyle: 'fill', winShape: 'round', windowGlow: false,
+      sbWidgetsHide: ['session', 'tabs', 'runs'], statusPos: 'bottom', tabPos: 'top', iconPack: 'outline', iconStyle: 'fill', winShape: 'round', windowGlow: false,
       scrollStyle: 'pill', cursorFx: 'off', exIcons: 'plain', headFont: 'same', logoStyle: 'classic',
-      logoImg: '', tbOrder: ['exec', '|', 'save', 'open'], setNavLabels: 'both', navPos: 'side', namePos: 'left', navInd: 'bg', glass: -1, homeBg: 0, edBg: 1, railLine: true, launchFrom: 'default', launchPath: ''
+      logoImg: '', tbOrder: ['exec', '|', 'save', 'open'], setNavLabels: 'both', navPos: 'side', namePos: 'center', navInd: 'line', glass: -1, homeBg: 0, edBg: 1, railLine: true, launchFrom: 'default', launchPath: ''
     };
     var saved = lsGet('indicia_prefs', {}) || {};
     Object.keys(add).forEach(function (k) { DEF[k] = add[k]; P[k] = k in saved ? saved[k] : JSON.parse(JSON.stringify(add[k])); });
