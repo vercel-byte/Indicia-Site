@@ -5163,7 +5163,7 @@ function registerLuau() {
     $('setup-browse').addEventListener('click', function () { if (hosted) post({ t: 'browseFolder' }); else toast('This works in the app', 'info'); });
     $('setup-install').addEventListener('click', function () { if (hosted) post({ t: 'installFiles', path: folder() }); else toast('This works in the app', 'info'); });
     $('setup-uninstall').addEventListener('click', function () { if (hosted) post({ t: 'uninstallFiles', path: folder() }); else toast('This works in the app', 'info'); });
-    $('setup-launch').addEventListener('click', function () { if (hosted) post({ t: 'launchRoblox', from: P.launchFrom || 'default', path: P.launchPath || '' }); else toast('This works in the app', 'info'); });
+    $('setup-launch').addEventListener('click', function () { if (hosted) post({ t: 'launchRoblox', from: 'folder', path: folder() }); else toast('This works in the app', 'info'); });
     window.SetupFolderPicked = function (path) { if (!path) return; input.value = path; P.setupFolder = path; savePrefs(); status(); };
     window.SetupResult = function (ok, text) {
       msg.classList.remove('show');
@@ -8266,7 +8266,7 @@ if (hosted) post({ t: 'consoleConfig', redirect: P.consoleRedirect, levels: P.co
       box.appendChild(acts);
     }
     var edL = $('ed-launch'), edW = $('ed-launch-wrap'), edT = $('ed-launch-l');
-    function doLaunch() { launching = Date.now(); post({ t: 'launchRoblox', from: P.launchFrom || 'default', path: P.launchPath || '' }); watchLaunch(); paintLaunch(); }
+    function doLaunch() { launching = Date.now(); post({ t: 'launchRoblox', from: P.launchFrom || 'default', path: P.launchFrom === 'custom' ? (P.launchPath || '') : (P.setupFolder || '') }); watchLaunch(); paintLaunch(); }
     if (edL) {
       edL.addEventListener('click', function () {
         if (!hosted || edL.classList.contains('busy')) return;
