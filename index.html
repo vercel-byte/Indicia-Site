@@ -1,391 +1,176 @@
-﻿<!DOCTYPE html>
-<html lang="en" dir="ltr">
-
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://d2f9q8zryik75d.cloudfront.net; connect-src 'self' https://discord.com https://rttvhtcpsvgjxqipgtvy.supabase.co; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self';">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#000000">
-    <script>
-        try {
-            var uaData = navigator.userAgentData;
-            var ua = navigator.userAgent || '';
-            var platform = (uaData && uaData.platform) || navigator.platform || '';
-            var mobile = uaData && typeof uaData.mobile === 'boolean' ?
-                uaData.mobile :
-                /Android|iPhone|iPod|Mobile Safari|IEMobile|Opera Mini/i.test(ua) || /iPad/i.test(ua) || (/Mac/i.test(platform) && navigator.maxTouchPoints > 1 && /Safari/i.test(ua));
-            document.documentElement.classList.toggle('is-mobile-device', !!mobile);
-        } catch (e) {}
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500&display=block">
-    <title>Indicia</title>
-    <meta name="description" content="Indicia — a fast, modern Roblox executor with a built-in script hub.">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Indicia">
-    <meta property="og:title" content="Indicia">
-    <meta property="og:description" content="Indicia — a fast, modern Roblox executor with a built-in script hub.">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Indicia">
-    <meta name="twitter:description" content="Indicia — a fast, modern Roblox executor with a built-in script hub.">
-    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=2">
-    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=2">
-    <link rel="shortcut icon" href="/favicon.ico?v=2">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
-    <link rel="stylesheet" href="/_astro/index.BMNyNFNv.css">
-    <link rel="stylesheet" href="/_astro/guides.QuCeKAet.css?v=3">
-    <style>
-        .dl-auth { position: fixed; inset: 0; z-index: 300; display: none; font-family: var(--font); color: var(--fg); }
-        .dl-auth.open { display: block; }
-        .dl-auth-backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, .74); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
-        .dl-auth-panel { position: relative; width: min(420px, calc(100vw - 32px)); max-height: calc(100vh - 40px); overflow-y: auto; margin: 10vh auto 40px; padding: 30px; border: 1px solid var(--border); border-radius: var(--r-lg); background: #070707; box-shadow: var(--shadow-3); }
-        .dl-auth-panel h2 { margin: 0; font-family: var(--font-heading); font-size: 26px; font-weight: 600; letter-spacing: -.03em; }
-        .dl-auth-sub { margin: 8px 0 22px; color: var(--fg-50); font-size: 13.5px; line-height: 1.5; }
-        .dl-auth-x { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: 50%; background: #ffffff0a; color: var(--fg-50); font-size: 20px; line-height: 1; cursor: pointer; transition: background .2s, color .2s; }
-        .dl-auth-x:hover { background: #ffffff14; color: var(--fg); }
-        .dl-auth .field { margin-bottom: 12px; }
-        .dl-auth .input { height: 44px; font-size: 14px; }
-        .dl-auth .btn { width: 100%; margin-top: 4px; }
-        .dl-auth-msg { min-height: 18px; margin: 2px 0 10px; color: #ff8a8a; font-size: 12.5px; line-height: 1.45; }
-        .dl-auth-alt { margin: 16px 0 0; color: var(--fg-50); font-size: 12.5px; }
-        .dl-auth-alt button { padding: 0; border: 0; background: none; color: var(--fg); font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-        .dl-auth-done p { margin: 0 0 18px; color: var(--fg-70); font-size: 13.5px; line-height: 1.55; }
-        @media (max-width: 640px) { .dl-auth-panel { margin-top: 6vh; padding: 24px; } }
-    </style>
-    </head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Indicia</title>
+<link rel="icon" href="assets/logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0d0d0f; --bg2:#0a0a0c; --panel:#141416; --field:#191919;
+    --line:#1c1c20; --line2:#2a2a30;
+    --text:#d4d4d4; --muted:#8a8a92; --dim:#6c6c74; --bright:#f4f4f6; --accent:#dedede;
+    --ui:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',Consolas,monospace;
+    --eo:cubic-bezier(.22,1,.36,1); --es:cubic-bezier(.4,0,.2,1);
+    --r:9px; --r2:13px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:var(--ui);-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;overflow-x:hidden}
+  ::selection{background:var(--accent);color:#111}
+  :focus-visible{outline:2px solid rgba(222,222,222,.5);outline-offset:3px;border-radius:6px}
 
+  .sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .sky .wash{position:absolute;left:50%;top:-30%;width:1000px;height:1000px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(226,226,230,.1),rgba(226,226,230,.03) 46%,transparent 72%);filter:blur(8px)}
+  .sky .fade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,var(--bg2))}
+  .star{position:absolute;background:#fff;border-radius:50%;opacity:.5;animation:tw 5s var(--es) infinite}
+  @keyframes tw{0%,100%{opacity:.16;transform:scale(.7)}50%{opacity:.75;transform:scale(1)}}
+  .grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.03;mix-blend-mode:overlay}
+
+  header{position:relative;z-index:3;display:flex;align-items:center;gap:11px;padding:20px 26px}
+  header img{width:28px;height:28px;transition:transform .5s var(--eo),filter .5s var(--eo)}
+  header:hover img{transform:rotate(-12deg);filter:drop-shadow(0 0 10px rgba(226,226,230,.5))}
+  header .name{font-weight:600;letter-spacing:-.02em;font-size:17px;color:var(--bright)}
+
+  main{position:relative;z-index:3;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 24px 80px}
+  #landing{display:flex;flex-direction:column;align-items:center}
+
+  .moon{position:relative;width:104px;height:104px;margin-bottom:26px}
+  .moon img{width:100%;height:100%;filter:drop-shadow(0 8px 26px rgba(226,226,230,.18))}
+  .moon .halo{position:absolute;inset:-45%;border-radius:50%;background:radial-gradient(closest-side,rgba(226,226,230,.24),transparent 70%);z-index:-1}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  @keyframes breathe{0%,100%{opacity:.5;transform:scale(.95)}50%{opacity:1;transform:scale(1.08)}}
+
+  h1{font-size:clamp(40px,8vw,68px);line-height:1;letter-spacing:-.045em;font-weight:700;color:var(--bright);margin:0 0 14px}
+  .lede{color:var(--muted);font-size:16px;margin:0 0 34px;max-width:360px}
+
+  .cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+  .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;overflow:hidden;border:1px solid var(--line2);background:#1a1a1d;color:var(--text);font-family:var(--ui);font-size:15px;font-weight:500;height:50px;padding:0 28px;border-radius:var(--r);transition:color .18s var(--es),background .2s var(--es),border-color .2s var(--es),transform .2s var(--eo),box-shadow .25s var(--eo)}
+  .btn:hover{color:var(--bright);border-color:#45454f;transform:translateY(-1px)}
+  .btn:active{transform:translateY(0) scale(.98)}
+  .btn.pri{background:var(--accent);color:#121212;border-color:var(--accent);font-weight:600}
+  .btn.pri:hover{filter:brightness(1.06);box-shadow:0 14px 34px -12px rgba(226,226,230,.5);color:#000}
+  .btn.pri::before{content:"";position:absolute;top:0;left:-130%;width:55%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-18deg);transition:left .6s var(--eo)}
+  .btn.pri:hover::before{left:170%}
+  .btn:disabled{opacity:.5;pointer-events:none}
+
+  .card{width:100%;max-width:420px;background:var(--panel);border:1px solid var(--line2);border-radius:var(--r2);padding:26px;box-shadow:0 40px 100px -50px rgba(0,0,0,.9)}
+  .card h2{margin:0 0 6px;font-size:21px;letter-spacing:-.02em;color:var(--bright)}
+  .card .sub{color:var(--muted);font-size:13.5px;margin:0 0 18px}
+  .keyrow{display:flex;gap:8px;align-items:stretch;margin-bottom:16px}
+  .keyval{flex:1;background:var(--bg2);border:1px solid var(--line2);border-radius:var(--r);font-family:var(--mono);font-weight:700;font-size:16px;letter-spacing:1px;color:var(--bright);display:flex;align-items:center;justify-content:center;padding:14px;min-height:50px;word-break:break-all}
+  .copy{flex:0 0 auto;width:50px;border:1px solid var(--line2);background:#1a1a1d;border-radius:var(--r);color:var(--muted);cursor:pointer;transition:color .18s,border-color .18s}
+  .copy:hover{color:var(--bright);border-color:#45454f}
+  .steps{text-align:left;color:var(--muted);font-size:13.5px;line-height:1.7;margin:0 0 20px;padding-left:18px}
+  .steps b{color:var(--text);font-weight:600}
+  .msg{font-size:13px;color:var(--muted);min-height:18px;margin-bottom:8px}
+  .msg.bad{color:#e08a86}
+
+  footer{position:relative;z-index:3;text-align:center;color:var(--muted);font-size:12px;font-family:var(--mono);padding:20px}
+  .hidden{display:none!important}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.001ms!important}}
+</style>
+</head>
 <body>
-    <div class="scroll-progress"></div>
-    <nav class="nav nav-hero-dark" role="navigation" aria-label="Navigation" data-astro-cid-dmqpwcec>
-        <div class="nav-inner" data-astro-cid-dmqpwcec> <a href="/" data-nav-path="/" class="nav-logo" aria-label="Indicia" data-astro-cid-dmqpwcec> <span class="indicia-logo" aria-hidden="true" data-astro-cid-dmqpwcec></span> <span class="nav-logo-name" aria-hidden="true" data-astro-cid-dmqpwcec>Indicia</span> <span class="sr-only" data-astro-cid-dmqpwcec>Indicia</span> </a>
-            <ul class="nav-links"
-                data-astro-cid-dmqpwcec>
-                <li class="nav-item" data-astro-cid-dmqpwcec> <a class="nav-trigger" href="/IndiciaSetup.exe" data-nav-path="/download" data-astro-cid-dmqpwcec> <span data-nav-key="nav_download" data-astro-cid-dmqpwcec>Download</span> </a>
-                    
-                </li>
-                <li class="nav-item" data-astro-cid-dmqpwcec> <a class="nav-trigger" href="https://discord.gg/mVT4rPG6xb" target="_blank" rel="noopener" data-astro-cid-dmqpwcec> <span data-nav-key="nav_discord" data-astro-cid-dmqpwcec>Discord</span> </a>
-                    
-                </li>
-            </ul>
-            <div class="nav-cta" data-astro-cid-dmqpwcec>
-                <a href="/IndiciaSetup.exe" class="nav-download-btn" data-astro-cid-dmqpwcec> <svg class="nav-download-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 5.6 10.3 4.6v6.9H3V5.6Zm8.3-1.1L21 3.2v8.3h-9.7V4.5ZM3 12.6h7.3v6.9L3 18.4v-5.8Zm8.3 0H21v8.2l-9.7-1.3v-6.9Z"/></svg> <span>Download</span> </a>
-                </div> <button class="nav-mobile-btn" aria-label="Toggle menu" aria-expanded="false" data-astro-cid-dmqpwcec> <span data-astro-cid-dmqpwcec></span><span data-astro-cid-dmqpwcec></span><span data-astro-cid-dmqpwcec></span> </button> </div>
-    </nav>
-    <nav class="nav-drawer" aria-label="Navigation"> <a href="/" aria-label="Home" data-nav-path="/" data-nav-key="nav_home">Home</a>            <a href="/IndiciaSetup.exe" aria-label="Download" data-nav-path="/download"
-            data-nav-key="nav_download">Download</a> <a href="https://discord.gg/mVT4rPG6xb" aria-label="Discord" target="_blank" rel="noopener" data-nav-key="nav_discord">Discord</a>        <button id="drawer-switch" data-nav-key="auth_switch_accounts" style="display:none;">Switch accounts</button> <button id="drawer-signout" data-nav-key="auth_sign_out" style="display:none;">Sign out</button> </nav>
-    <main class="home-rework">
-        <header class="hero-header"> <video class="hero-bg-image" src="/assets/hero/hero-bg.mp4" poster="/assets/hero/hero-bg-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
-            <div class="container hero-center">
-                <h1 class="hero-title enter-2">Take Minimalism<br>To The Next Level.</h1>
-                <p class="hero-main-lede enter-3">Making Exploiting Better Update By Update.</p>
-                <div class="hero-cta enter-4"> <a id="hero-download-btn" href="/IndiciaSetup.exe" class="btn btn-primary btn-lg"> <span id="hero-download-label">Download Executor</span> </a> <span id="hero-mobile-download-disabled" class="btn btn-primary btn-lg hero-mobile-download-disabled"
-                        aria-disabled="true"> Open on desktop to download </span> <a href="https://discord.gg/mVT4rPG6xb" target="_blank" rel="noopener" class="btn btn-glass btn-lg hero-discord-btn"> <svg class="hero-cta-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.2.4c1.7.4 3.2 1.1 4.6 2.1a16.6 16.6 0 0 0-14.6 0c1.4-1 2.9-1.7 4.6-2.1L9.6 3a19.8 19.8 0 0 0-4.9 1.4C1.6 8.9.8 13.3 1.2 17.6a20 20 0 0 0 6 3l.8-1.3c-.8-.3-1.5-.7-2.2-1.2l.5-.4a14.3 14.3 0 0 0 12.2 0l.5.4c-.7.5-1.4.9-2.2 1.2l.8 1.3a20 20 0 0 0 6-3c.5-5-1.1-9.4-3.3-13.2ZM8.7 15c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg> <span>Join Discord</span> </a> </div>
-                <div class="hero-mockup-stage">
-                    <div class="hero-app-window enter-mockup"> <img src="/assets/hero/app-editor.png" alt="Indicia app interface showing the script editor" class="hero-window-image hero-window-image--standard" loading="eager" decoding="async" width="1151" height="671">
-                    </div>
-                </div>
-            </div>
-        </header>
+<div class="sky"><div class="wash"></div><div id="stars"></div><div class="fade"></div></div>
+<svg class="grain"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#g)"/></svg>
 
-    </main>
-    <div class="dl-auth" id="dl-auth" aria-hidden="true">
-        <div class="dl-auth-backdrop" data-dl-close></div>
-        <div class="dl-auth-panel" role="dialog" aria-modal="true" aria-labelledby="dl-auth-title">
-            <button type="button" class="dl-auth-x" id="dl-auth-x" aria-label="Close" data-dl-close>×</button>
-            <h2 id="dl-auth-title">Sign in</h2>
-            <p class="dl-auth-sub" id="dl-auth-sub">Sign in to download Indicia.</p>
-            <form id="dl-auth-form" novalidate>
-                <div class="field"><label class="field-label" for="dl-email">Email</label><input class="input" id="dl-email" type="email" autocomplete="email" spellcheck="false" placeholder="you@example.com"></div>
-                <div class="field"><label class="field-label" for="dl-username">Username</label><input class="input" id="dl-username" type="text" autocomplete="username" spellcheck="false" placeholder="Username"></div>
-                <div class="field"><label class="field-label" for="dl-password">Password</label><input class="input" id="dl-password" type="password" autocomplete="current-password" placeholder="Password"></div>
-                <div class="field"><label class="field-label" for="dl-key">License key</label><input class="input" id="dl-key" type="text" autocomplete="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX"></div>
-                <p class="dl-auth-msg" id="dl-auth-msg" role="status"></p>
-                <button class="btn btn-primary" id="dl-auth-go" type="submit">Sign in</button>
-                <p class="dl-auth-alt"><span id="dl-auth-alt-text">Need an account?</span> <button type="button" id="dl-auth-mode">Create one</button></p>
-            </form>
-            <div class="dl-auth-done" id="dl-auth-done" hidden>
-                <p>Your account and license are ready. The download will start with the button below.</p>
-                <a class="btn btn-primary" id="dl-auth-download" href="/IndiciaSetup.exe">Download Indicia</a>
-            </div>
-        </div>
+<main>
+  <div id="landing">
+    <div class="moon"><div class="halo"></div><img src="assets/logo.png" alt="" /></div>
+    <h1>Indicia</h1>
+    <div class="cta">
+      <button class="btn pri" id="free-btn">Get a free key</button>
+      <button class="btn" id="premium-btn">Purchase</button>
     </div>
-    <script src="/js/hero-tilt.js?v=1" defer></script>
-    <script>
-        (function () {
-            'use strict';
-            var SB = 'https://rttvhtcpsvgjxqipgtvy.supabase.co';
-            var ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ0dHZodGNwc3ZnanhxaXBndHZ5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5NzE2OTAsImV4cCI6MjExMTU0NzY5MH0.mKQhtKIALVnbkZA0LSmAyU8k5Js2fwTNex97tjNSkpY';
-            var SESSION_KEY = 'indicia_web_session';
-            var DEVICE_KEY = 'indicia_web_device';
-            var root = document.getElementById('dl-auth');
-            var form = document.getElementById('dl-auth-form');
-            var done = document.getElementById('dl-auth-done');
-            var title = document.getElementById('dl-auth-title');
-            var sub = document.getElementById('dl-auth-sub');
-            var msg = document.getElementById('dl-auth-msg');
-            var go = document.getElementById('dl-auth-go');
-            var modeBtn = document.getElementById('dl-auth-mode');
-            var altText = document.getElementById('dl-auth-alt-text');
-            var download = document.getElementById('dl-auth-download');
-            var emailEl = document.getElementById('dl-email');
-            var userEl = document.getElementById('dl-username');
-            var passEl = document.getElementById('dl-password');
-            var keyEl = document.getElementById('dl-key');
-            var mode = 'signin';
-            var target = '';
-            var lock = '';
+  </div>
 
-            if (!root) return;
+  <div id="keyview" class="hidden">
+    <div class="card">
+      <h2 id="kv-title">Your free key</h2>
+      <p class="sub" id="kv-sub">Valid for 24 hours after you redeem it in the app.</p>
+      <div class="msg" id="kv-msg"></div>
+      <div class="keyrow" id="kv-keyrow">
+        <div class="keyval" id="kv-key">— — — —</div>
+        <button class="copy" id="kv-copy" title="Copy">⧉</button>
+      </div>
+      <ol class="steps">
+        <li>Download and open the <b>Indicia</b> app.</li>
+        <li><b>Sign in</b> or create an account.</li>
+        <li>Paste this key into the <b>license field</b>.</li>
+      </ol>
+      <button class="btn pri" id="dl-btn" style="width:100%">Download the app</button>
+    </div>
+  </div>
+</main>
 
-            function read() {
-                try { return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); } catch (e) { return null; }
-            }
 
-            function write(s) {
-                try {
-                    if (s) localStorage.setItem(SESSION_KEY, JSON.stringify(s));
-                    else localStorage.removeItem(SESSION_KEY);
-                } catch (e) { }
-            }
+<script>
+  const SB_URL  = 'https://rttvhtcpsvgjxqipgtvy.supabase.co';
+  const SB_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ0dHZodGNwc3ZnanhxaXBndHZ5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5NzE2OTAsImV4cCI6MjExMTU0NzY5MH0.mKQhtKIALVnbkZA0LSmAyU8k5Js2fwTNex97tjNSkpY';
+  const WORKINK_LINK = 'https://work.ink/3ezx/indicia-free-key';
+  const PREMIUM_URL  = 'https://indicia.mysellauth.com/';
+  const DOWNLOAD_URL = '';
 
-            function device() {
-                var id = '';
-                try { id = localStorage.getItem(DEVICE_KEY) || ''; } catch (e) { }
-                if (!id) {
-                    var bytes = new Uint8Array(16);
-                    (window.crypto || window.msCrypto).getRandomValues(bytes);
-                    id = Array.prototype.map.call(bytes, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
-                    try { localStorage.setItem(DEVICE_KEY, id); } catch (e) { }
-                }
-                return id;
-            }
+  const $ = (id) => document.getElementById(id);
 
-            function call(path, method, body, token) {
-                var headers = { apikey: ANON, Authorization: 'Bearer ' + (token || ANON), 'Content-Type': 'application/json' };
-                return fetch(SB + path, {
-                    method: method || 'GET',
-                    headers: headers,
-                    body: body ? JSON.stringify(body) : undefined
-                }).then(function (res) {
-                    return res.text().then(function (text) {
-                        var data = null;
-                        try { data = text ? JSON.parse(text) : null; } catch (e) { data = text; }
-                        return { ok: res.ok, status: res.status, data: data };
-                    });
-                });
-            }
+  const sky = $('stars');
+  for (let i = 0; i < 40; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const sz = Math.random() < 0.8 ? 1 : 2;
+    s.style.width = s.style.height = sz + 'px';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 65 + '%';
+    s.style.animationDelay = (Math.random() * 5) + 's';
+    sky.appendChild(s);
+  }
 
-            function first(d) {
-                return Array.isArray(d) ? d[0] : d;
-            }
+  $('free-btn').onclick = () => {
+    if (WORKINK_LINK.indexOf('YOUR_LINK_ID') >= 0) { alert('Free key link not set up yet.'); return; }
+    location.href = WORKINK_LINK;
+  };
+  $('premium-btn').onclick = () => { window.open(PREMIUM_URL, '_blank', 'noopener'); };
+  $('dl-btn').onclick = () => { if (!DOWNLOAD_URL) { alert('Download coming soon.'); return; } location.href = DOWNLOAD_URL; };
+  $('kv-copy').onclick = () => {
+    const k = $('kv-key').textContent.trim();
+    if (k && k.indexOf('—') < 0) navigator.clipboard.writeText(k).then(() => { $('kv-copy').textContent = '✓'; setTimeout(() => $('kv-copy').textContent = '⧉', 1200); });
+  };
 
-            function message(d, fallback) {
-                d = first(d);
-                if (!d) return fallback;
-                if (typeof d === 'string') return d;
-                return d.message || d.error_description || d.msg || d.error || d.details || fallback;
-            }
+  function showKeyView() { $('landing').classList.add('hidden'); $('keyview').classList.remove('hidden'); }
 
-            function store(d, licensed) {
-                d = d || {};
-                var nested = d.session || {};
-                var user = d.user || nested.user || {};
-                var token = d.access_token || nested.access_token || '';
-                var refresh = d.refresh_token || nested.refresh_token || '';
-                var life = d.expires_in || nested.expires_in || 3600;
-                var s = {
-                    access_token: token,
-                    refresh_token: refresh,
-                    expires_at: Date.now() + life * 1000 - 30000,
-                    licensed: !!licensed,
-                    email: user.email || ''
-                };
-                write(s);
-                return s;
-            }
+  async function claim(token) {
+    showKeyView();
+    $('kv-msg').textContent = 'Verifying your step…'; $('kv-msg').className = 'msg';
+    $('kv-keyrow').style.display = 'none';
+    try {
+      const r = await fetch(SB_URL + '/functions/v1/free-key', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'apikey': SB_ANON },
+        body: JSON.stringify({ token })
+      });
+      const j = await r.json().catch(() => ({ ok: false, message: 'Network error.' }));
+      if (j.ok && j.key) {
+        $('kv-msg').textContent = '';
+        $('kv-key').textContent = j.key;
+        $('kv-keyrow').style.display = 'flex';
+      } else {
+        $('kv-title').textContent = 'Couldn’t get your key';
+        $('kv-sub').textContent = '';
+        $('kv-msg').textContent = (j.message || 'Please complete the step and try again.');
+        $('kv-msg').className = 'msg bad';
+      }
+    } catch (e) {
+      $('kv-msg').textContent = 'Network error — try again.'; $('kv-msg').className = 'msg bad';
+    }
+  }
 
-            function refresh(s) {
-                if (!s || !s.refresh_token) return Promise.resolve(false);
-                return call('/auth/v1/token?grant_type=refresh_token', 'POST', { refresh_token: s.refresh_token }).then(function (r) {
-                    if (!r.ok) { write(null); return false; }
-                    store(r.data, s.licensed);
-                    return true;
-                }).catch(function () { return false; });
-            }
-
-            function info(s) {
-                return call('/rest/v1/rpc/account_info', 'POST', {}, s.access_token).then(function (r) {
-                    return !!(r.ok && first(r.data) && first(r.data).ok);
-                }).catch(function () { return false; });
-            }
-
-            function redeem(s, key) {
-                return call('/rest/v1/rpc/account_redeem', 'POST', { p_key: key, p_hwid: device() }, s.access_token).then(function (r) {
-                    var d = first(r.data);
-                    if (!r.ok) throw new Error(message(r.data, 'That license key could not be used.'));
-                    if (!d || !d.ok) throw new Error((d && d.message) || 'Invalid license key.');
-                    s.licensed = true;
-                    write(s);
-                });
-            }
-
-            function allowed() {
-                var s = read();
-                if (!s || !s.access_token) return Promise.resolve(false);
-                var ready = s.expires_at > Date.now() ? Promise.resolve(true) : refresh(s);
-                return ready.then(function (ok) {
-                    if (!ok) return false;
-                    s = read() || s;
-                    if (s.licensed) return true;
-                    return info(s).then(function (active) {
-                        if (active) { s.licensed = true; write(s); }
-                        return active;
-                    });
-                });
-            }
-
-            function say(text, good) {
-                msg.textContent = text || '';
-                msg.style.color = good ? 'var(--fg-70)' : '';
-            }
-
-            function paint(next) {
-                mode = next || 'signin';
-                form.hidden = false;
-                done.hidden = true;
-                say('');
-                if (mode === 'signup') {
-                    title.textContent = 'Create your account';
-                    sub.textContent = 'Create an account with your license key to download Indicia.';
-                    go.textContent = 'Create account';
-                    altText.textContent = 'Already have an account?';
-                    modeBtn.textContent = 'Sign in';
-                    passEl.setAttribute('autocomplete', 'new-password');
-                } else {
-                    title.textContent = 'Sign in';
-                    sub.textContent = 'Sign in with your account and license key to download Indicia.';
-                    go.textContent = 'Sign in';
-                    altText.textContent = 'Need an account?';
-                    modeBtn.textContent = 'Create one';
-                    passEl.setAttribute('autocomplete', 'current-password');
-                }
-            }
-
-            function show(next) {
-                paint(next || mode);
-                root.classList.add('open');
-                root.setAttribute('aria-hidden', 'false');
-                lock = document.body.style.overflow;
-                document.body.style.overflow = 'hidden';
-                setTimeout(function () { (emailEl.value ? passEl : emailEl).focus(); }, 80);
-            }
-
-            function hide() {
-                root.classList.remove('open');
-                root.setAttribute('aria-hidden', 'true');
-                document.body.style.overflow = lock;
-            }
-
-            function finish() {
-                form.hidden = true;
-                done.hidden = false;
-                title.textContent = 'You are signed in';
-                sub.textContent = 'Your account and license are ready.';
-                download.href = target || download.getAttribute('href');
-            }
-
-            function gate(href) {
-                target = href || target;
-                return allowed().then(function (open) {
-                    if (open) { window.location.href = target; return; }
-                    show('signin');
-                });
-            }
-
-            function busy(on) {
-                go.disabled = !!on;
-                go.textContent = on ? 'Please wait…' : (mode === 'signup' ? 'Create account' : 'Sign in');
-            }
-
-            function submit(event) {
-                event.preventDefault();
-                var mail = (emailEl.value || '').trim();
-                var name = (userEl.value || '').trim();
-                var pass = passEl.value || '';
-                var key = (keyEl.value || '').trim().toUpperCase();
-
-                if (!pass) { say('Enter your password.'); return; }
-                if (mode === 'signup') {
-                    if (!mail || !name) { say('Enter a username and email.'); return; }
-                    if (!key) { say('Enter your license key.'); return; }
-                } else {
-                    if (!mail && !name) { say('Enter your email or username.'); return; }
-                }
-
-                busy(true);
-                say('Checking…', true);
-
-                var request;
-                if (mode === 'signup') {
-                    request = call('/auth/v1/signup', 'POST', { email: mail, password: pass, data: { username: name } }).then(function (r) {
-                        if (!r.ok) throw new Error(message(r.data, 'Could not create the account.'));
-                        var d = r.data || {};
-                        if (!d.access_token && !d.session) throw new Error('Account created. Check your email to confirm, then sign in.');
-                        var s = store(d, false);
-                        return redeem(s, key);
-                    });
-                } else {
-                    request = (function () {
-                        if (mail) return Promise.resolve(mail);
-                        return call('/rest/v1/rpc/email_for_username', 'POST', { p_username: name }).then(function (r) {
-                            var found = first(r.data);
-                            if (!r.ok || !found) throw new Error('No account with that username.');
-                            return found;
-                        });
-                    })().then(function (login) {
-                        return call('/auth/v1/token?grant_type=password', 'POST', { email: login, password: pass }).then(function (r) {
-                            if (!r.ok) throw new Error(message(r.data, 'Email or password is incorrect.'));
-                            var s = store(r.data, false);
-                            return info(s).then(function (active) {
-                                if (active) { s.licensed = true; write(s); return; }
-                                if (!key) throw new Error('Enter your license key.');
-                                return redeem(s, key);
-                            });
-                        });
-                    });
-                }
-
-                request.then(function () {
-                    busy(false);
-                    finish();
-                }).catch(function (err) {
-                    busy(false);
-                    say(err && err.message ? err.message : 'Something went wrong. Try again.');
-                });
-            }
-
-            document.addEventListener('click', function (e) {
-                var close = e.target.closest && e.target.closest('[data-dl-close]');
-                if (close) { hide(); return; }
-                var link = e.target.closest && e.target.closest('a');
-                if (!link) return;
-                var isDownload = link.id === 'hero-download-btn' || link.classList.contains('nav-download-btn') || link.getAttribute('data-nav-path') === '/download';
-                if (!isDownload) return;
-                e.preventDefault();
-                gate(link.getAttribute('href') || '');
-            });
-
-            document.addEventListener('keydown', function (e) {
-                if (e.key === 'Escape' && root.classList.contains('open')) hide();
-            });
-
-            modeBtn.addEventListener('click', function () { paint(mode === 'signin' ? 'signup' : 'signin'); });
-            form.addEventListener('submit', submit);
-            paint('signin');
-        })();
-    </script>
+  (function () {
+    const t = new URLSearchParams(location.search).get('token');
+    if (t) { history.replaceState({}, '', location.pathname); claim(t); }
+  })();
+</script>
 </body>
-
 </html>
