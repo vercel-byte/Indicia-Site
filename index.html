@@ -83,7 +83,6 @@
     <h1>Indicia</h1>
     <div class="cta">
       <button class="btn pri" id="free-btn">Get a free key</button>
-      <button class="btn" id="download-btn">Download</button>
       <button class="btn" id="premium-btn">Purchase</button>
     </div>
   </div>
@@ -102,7 +101,7 @@
         <li><b>Sign in</b> or create an account.</li>
         <li>Paste this key into the <b>license field</b>.</li>
       </ol>
-      <button class="btn pri" id="dl-btn" style="width:100%">Download the app</button>
+      <button class="btn pri" id="dl-btn" style="width:100%;display:none">Download the app</button>
     </div>
   </div>
 </main>
@@ -134,7 +133,6 @@
     location.href = WORKINK_LINK;
   };
   $('premium-btn').onclick = () => { window.open(PREMIUM_URL, '_blank', 'noopener'); };
-  $('download-btn').onclick = () => { if (!DOWNLOAD_URL) { alert('Download coming soon.'); return; } location.href = DOWNLOAD_URL; };
   $('dl-btn').onclick = () => { if (!DOWNLOAD_URL) { alert('Download coming soon.'); return; } location.href = DOWNLOAD_URL; };
   $('kv-copy').onclick = () => {
     const k = $('kv-key').textContent.trim();
@@ -147,6 +145,7 @@
     showKeyView();
     $('kv-msg').textContent = 'Verifying your step…'; $('kv-msg').className = 'msg';
     $('kv-keyrow').style.display = 'none';
+    $('dl-btn').style.display = 'none';
     try {
       const r = await fetch(SB_URL + '/functions/v1/free-key', {
         method: 'POST',
@@ -158,6 +157,7 @@
         $('kv-msg').textContent = '';
         $('kv-key').textContent = j.key;
         $('kv-keyrow').style.display = 'flex';
+        $('dl-btn').style.display = '';
       } else {
         $('kv-title').textContent = 'Couldn’t get your key';
         $('kv-sub').textContent = '';
