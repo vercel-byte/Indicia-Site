@@ -150,7 +150,7 @@
     try {
       const r = await fetch(SB_URL + '/functions/v1/free-key', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'apikey': SB_ANON },
+        headers: { 'Content-Type': 'application/json', 'apikey': SB_ANON, 'Authorization': 'Bearer ' + SB_ANON },
         body: JSON.stringify({ token })
       });
       const j = await r.json().catch(() => ({ ok: false, message: 'Network error.' }));
