@@ -23,11 +23,8 @@
   :focus-visible{outline:2px solid rgba(240,240,244,.45);outline-offset:4px;border-radius:8px}
 
   .backdrop{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:var(--bg)}
-  .dots{position:absolute;inset:-8%;background-image:radial-gradient(rgba(255,255,255,.17) 1px,transparent 1.15px);background-size:15px 15px;animation:drift 30s var(--es) infinite alternate;will-change:transform}
-  .dots-a{-webkit-mask-image:radial-gradient(ellipse 64% 52% at 50% 46%,#000 0%,rgba(0,0,0,.62) 48%,transparent 80%);mask-image:radial-gradient(ellipse 64% 52% at 50% 46%,#000 0%,rgba(0,0,0,.62) 48%,transparent 80%)}
-  .dots-b{background-size:23px 23px;background-position:11px 7px;opacity:.55;animation-duration:38s;animation-direction:alternate-reverse;-webkit-mask-image:radial-gradient(ellipse 46% 34% at 50% 45%,transparent 18%,rgba(0,0,0,.8) 52%,transparent 88%);mask-image:radial-gradient(ellipse 46% 34% at 50% 45%,transparent 18%,rgba(0,0,0,.8) 52%,transparent 88%)}
+  #bg-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-mask-image:radial-gradient(ellipse 74% 66% at 50% 46%,#000 0%,rgba(0,0,0,.72) 55%,transparent 94%);mask-image:radial-gradient(ellipse 74% 66% at 50% 46%,#000 0%,rgba(0,0,0,.72) 55%,transparent 94%)}
   .vignette{position:absolute;inset:0;background:radial-gradient(ellipse 85% 75% at 50% 45%,transparent 40%,rgba(0,0,0,.6) 100%)}
-  @keyframes drift{from{transform:translate3d(-9px,-5px,0) scale(1.01)}to{transform:translate3d(9px,7px,0) scale(1.01)}}
   .grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.028;mix-blend-mode:overlay}
 
   main{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:84px 24px 40px}
@@ -91,7 +88,7 @@
 </style>
 </head>
 <body>
-<div class="backdrop" aria-hidden="true"><div class="dots dots-a"></div><div class="dots dots-b"></div><div class="vignette"></div></div>
+<div class="backdrop" aria-hidden="true"><canvas id="bg-canvas"></canvas><div class="vignette"></div></div>
 <svg class="grain"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#g)"/></svg>
 
 <main>
@@ -104,7 +101,7 @@
       <button class="btn" id="premium-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8a3 3 0 016 0"/></svg>Purchase</button>
     </div>
     <div class="socials">
-      <a class="social-link" id="discord-link" href="https://discord.gg/indicia" target="_blank" rel="noopener" aria-label="Join the Indicia Discord" title="Discord"><svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a>
+      <a class="social-link" id="discord-link" href="https://discord.gg/eHZpkRa2PB" target="_blank" rel="noopener" aria-label="Join the Indicia Discord" title="Discord"><svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a>
     </div>
   </div>
 
@@ -140,7 +137,7 @@
   const SB_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ0dHZodGNwc3ZnanhxaXBndHZ5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5NzE2OTAsImV4cCI6MjExMTU0NzY5MH0.mKQhtKIALVnbkZA0LSmAyU8k5Js2fwTNex97tjNSkpY';
   const WORKINK_LINK = 'https://work.ink/3ezx/indicia-free-key';
   const PREMIUM_URL  = 'https://indicia.mysellauth.com/';
-  const DISCORD_URL  = 'https://discord.gg/indicia';
+  const DISCORD_URL  = 'https://discord.gg/eHZpkRa2PB';
   const DOWNLOAD_URL = 'https://rttvhtcpsvgjxqipgtvy.supabase.co/storage/v1/object/public/downloads/app/Indicia.zip';
 
   const $ = (id) => document.getElementById(id);
@@ -193,6 +190,63 @@
       $('kv-msg').textContent = 'Network error \u2014 try again.'; $('kv-msg').className = 'msg bad';
     }
   }
+
+  (function initBackdrop() {
+    const cv = document.getElementById('bg-canvas');
+    if (!cv) return;
+    const ctx = cv.getContext('2d');
+    if (!ctx) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let w = 0, h = 0, t = 0, raf = 0;
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth; h = window.innerHeight;
+      cv.width = Math.floor(w * dpr); cv.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    const draw = () => {
+      ctx.clearRect(0, 0, w, h);
+      const gap = Math.max(54, Math.round(Math.min(w, h) / 11));
+      const amp = Math.min(22, gap * 0.32);
+      const cols = Math.ceil(w / gap) + 2;
+      const rows = Math.ceil(h / gap) + 2;
+      const pt = (ix, iy) => {
+        const x0 = (ix - 1) * gap;
+        const y0 = (iy - 1) * gap;
+        const x = x0 + Math.sin(y0 * 0.0062 + t * 0.9 + ix * 0.28) * amp + Math.sin(x0 * 0.0031 - t * 0.5) * amp * 0.45;
+        const y = y0 + Math.cos(x0 * 0.0057 - t * 0.7 + iy * 0.24) * amp + Math.cos(y0 * 0.0029 + t * 0.45) * amp * 0.4;
+        return [x, y];
+      };
+      ctx.lineWidth = 0.7;
+      ctx.strokeStyle = 'rgba(255,255,255,.07)';
+      for (let iy = 0; iy <= rows; iy++) {
+        ctx.beginPath();
+        for (let ix = 0; ix <= cols; ix++) {
+          const p = pt(ix, iy);
+          if (ix === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
+        }
+        ctx.stroke();
+      }
+      ctx.strokeStyle = 'rgba(255,255,255,.045)';
+      for (let ix = 0; ix <= cols; ix++) {
+        ctx.beginPath();
+        for (let iy = 0; iy <= rows; iy++) {
+          const p = pt(ix, iy);
+          if (iy === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
+        }
+        ctx.stroke();
+      }
+    };
+    const frame = () => { t += 0.0045; draw(); raf = requestAnimationFrame(frame); };
+    resize();
+    draw();
+    if (!reduce) raf = requestAnimationFrame(frame);
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => { resize(); draw(); }, 120);
+    });
+  })();
 
   (function () {
     const t = new URLSearchParams(location.search).get('token');
