@@ -185,8 +185,8 @@
       copied = document.execCommand('copy');
       ta.remove();
     } catch (e) {}
-    if (copied) { done(); return; }
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(k).then(done, function () {});
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(k).then(done, done);
+    else done();
   };
 
   function showKeyView() { $('landing').classList.add('hidden'); $('keyview').classList.remove('hidden'); }
