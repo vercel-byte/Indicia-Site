@@ -61,9 +61,15 @@
   .card .sub{color:var(--muted);font-size:13.5px;margin:0 0 18px;text-align:center}
   .keyrow{display:flex;gap:8px;align-items:stretch;margin-bottom:16px}
   .keyval{flex:1;background:var(--field);border:1px solid var(--line2);border-radius:10px;font-family:var(--mono);font-weight:700;font-size:15.5px;letter-spacing:.08em;color:var(--bright);display:flex;align-items:center;justify-content:center;padding:14px;min-height:50px;word-break:break-all}
-  .copy{flex:0 0 auto;width:50px;border:1px solid var(--line2);background:rgba(255,255,255,.04);border-radius:10px;color:var(--muted);cursor:pointer;font-size:16px;transition:color .25s var(--es),border-color .25s var(--es),background .25s var(--es),transform .35s var(--eo)}
-  .copy:hover{color:var(--bright);border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.075)}
-  .copy:active{transform:scale(.96)}
+  .copy{flex:0 0 auto;width:48px;min-height:50px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:10px;background:transparent;color:var(--muted);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .25s var(--es),background .25s var(--es),transform .35s var(--eo)}
+  .copy svg{width:21px;height:21px;display:block;transition:transform .4s var(--eo)}
+  .copy .ic-check{display:none}
+  .copy:hover{color:var(--bright);background:rgba(255,255,255,.06)}
+  .copy:hover svg{transform:scale(1.08)}
+  .copy:active{transform:scale(.92)}
+  .copy.copied{color:var(--bright)}
+  .copy.copied .ic-copy{display:none}
+  .copy.copied .ic-check{display:block}
   .steps{text-align:left;color:var(--muted);font-size:13.5px;line-height:1.75;margin:0 0 20px;padding-left:19px}
   .steps b{color:var(--text);font-weight:600}
   .steps li::marker{color:var(--dim)}
@@ -110,7 +116,7 @@
       <div class="msg" id="kv-msg"></div>
       <div class="keyrow" id="kv-keyrow">
         <div class="keyval" id="kv-key">&mdash; &mdash; &mdash; &mdash;</div>
-        <button class="copy" id="kv-copy" title="Copy">&#10697;</button>
+        <button class="copy" id="kv-copy" type="button" aria-label="Copy key" title="Copy key"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg><svg class="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.6"/></svg></button>
       </div>
       <ol class="steps">
         <li>Download and open the <b>Indicia</b> app.</li>
@@ -150,7 +156,27 @@
   $('dl-btn').onclick = () => { if (!DOWNLOAD_URL) { alert('Download coming soon.'); return; } location.href = DOWNLOAD_URL; };
   $('kv-copy').onclick = () => {
     const k = $('kv-key').textContent.trim();
-    if (k && k.indexOf('\u2014') < 0) navigator.clipboard.writeText(k).then(() => { $('kv-copy').textContent = '\u2713'; setTimeout(() => $('kv-copy').textContent = '\u29C9', 1200); });
+    if (!k || k.indexOf('\u2014') >= 0) return;
+    const btn = $('kv-copy');
+    const done = () => {
+      btn.classList.add('copied');
+      btn.setAttribute('aria-label', 'Copied');
+      clearTimeout(btn._t);
+      btn._t = setTimeout(() => { btn.classList.remove('copied'); btn.setAttribute('aria-label', 'Copy key'); }, 1500);
+    };
+    const fallback = () => {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = k; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, k.length);
+        const ok = document.execCommand('copy');
+        ta.remove();
+        if (ok) done();
+      } catch (e) {}
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(k).then(done, fallback);
+    else fallback();
   };
 
   function showKeyView() { $('landing').classList.add('hidden'); $('keyview').classList.remove('hidden'); }
@@ -170,6 +196,7 @@
       if (j.ok && j.key) {
         $('kv-msg').textContent = '';
         $('kv-key').textContent = j.key;
+        $('kv-copy').classList.remove('copied');
         $('kv-keyrow').style.display = 'flex';
         $('dl-btn').style.display = '';
       } else {
